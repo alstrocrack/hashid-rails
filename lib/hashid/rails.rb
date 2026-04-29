@@ -98,6 +98,17 @@ module Hashid
         end
       end
 
+      def where(*args)
+        if hashid_configuration.override_where && (scope = args.first).is_a?(Hash)
+          id_key = scope.keys.find { |k| k.to_s == "id" }
+          if id_key
+            decoded = decode_id(scope[id_key], fallback: true)
+            args[0] = scope.merge(id_key => decoded)
+          end
+        end
+        super(*args)
+      end
+
       def find_by_hashid(hashid)
         find_by(id: decode_id(hashid, fallback: false))
       end

@@ -9,6 +9,7 @@ module Hashid
                     :alphabet,
                     :override_find,
                     :override_to_param,
+                    :override_where,
                     :sign_hashids
 
       def initialize
@@ -20,6 +21,7 @@ module Hashid
                     "1234567890"
         @override_find = true
         @override_to_param = true
+        @override_where = true
         @sign_hashids = true
       end
 

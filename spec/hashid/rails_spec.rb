@@ -386,6 +386,29 @@ describe Hashid::Rails do
           .to raise_error(ActiveRecord::RecordNotFound)
       end
     end
+
+    describe ".where" do
+      it "decodes hashid in where clause" do
+        model = FakeModel.create!
+
+        result = FakeModel.where(id: model.hashid).first
+
+        expect(result).to eq(model)
+      end
+
+      it "does not decode when override_where is false" do
+        model = FakeModel.create!
+
+        Hashid::Rails.configure do |config|
+          config.override_where = false
+        end
+        FakeModel.reset_hashid_config
+
+        result = FakeModel.where(id: model.hashid).first
+
+        expect(result).to eq(nil)
+      end
+    end
   end
 
   describe "finders" do
