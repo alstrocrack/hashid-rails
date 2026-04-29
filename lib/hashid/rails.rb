@@ -101,7 +101,7 @@ module Hashid
       def where(*args)
         if hashid_configuration.override_where && (scope = args.first).is_a?(Hash)
           id_key = scope.keys.find { |k| k.to_s == "id" }
-          if id_key
+          unless id_key.nil?
             decoded = decode_id(scope[id_key], fallback: true)
             args[0] = scope.merge(id_key => decoded)
           end
